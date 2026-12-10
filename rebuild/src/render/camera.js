@@ -1,0 +1,2 @@
+export function createCamera() { return { x: 0, y: 0, zoom: 1 }; }
+export function screenToWorld(camera, sx, sy, width, height) { return { x: (sx - width / 2) / camera.zoom + camera.x, y: (sy - height / 2) / camera.zoom + camera.y }; }

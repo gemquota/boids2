@@ -1,0 +1,22 @@
+name: Rebuild Phase 1
+on:
+  push:
+    paths:
+      - "rebuild/**"
+      - ".github/workflows/rebuild-tests.yml"
+  pull_request:
+    paths:
+      - "rebuild/**"
+      - ".github/workflows/rebuild-tests.yml"
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test
+        working-directory: rebuild
+      - run: node --check src/main.js
+        working-directory: rebuild

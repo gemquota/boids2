@@ -1,0 +1,11 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { createRng } from "../src/core/rng.js";
+import { generateWorld } from "../src/world/generate.js";
+import { createSimulation, stepSimulation } from "../src/simulation/state.js";
+import { FixedClock } from "../src/core/clock.js";
+test("seeded RNG repeats exactly",()=>{const a=createRng(42),b=createRng(42);for(let i=0;i<100;i++)assert.equal(a.nextUint(),b.nextUint());});
+test("world generation is deterministic and bounded",()=>{const a=generateWorld({seed:7,width:64,height:40}),b=generateWorld({seed:7,width:64,height:40});assert.deepEqual(a.elevation,b.elevation);assert.deepEqual(a.biome,b.biome);for(const v of a.moisture)assert.ok(v>=0&&v<=1);});
+test("different seeds produce different terrain",()=>{const a=generateWorld({seed:7,width:32,height:20}),b=generateWorld({seed:8,width:32,height:20});assert.notDeepEqual(a.elevation,b.elevation);});
+test("simulation ticks are deterministic and independent of render",()=>{const a=createSimulation({seed:9,resolution:48}),b=createSimulation({seed:9,resolution:48});for(let i=0;i<120;i++){stepSimulation(a,1/30);stepSimulation(b,1/30);}assert.equal(a.tick,b.tick);assert.deepEqual(a.world.elevation,b.world.elevation);assert.equal(a.simulatedSeconds,b.simulatedSeconds);});
+test("fixed clock supports pause and single-step",()=>{let steps=0;const c=new FixedClock({onStep:()=>steps++});c.paused=true;c.advance(10);c.advance(100);assert.equal(steps,0);c.singleStep();assert.equal(steps,1);});
