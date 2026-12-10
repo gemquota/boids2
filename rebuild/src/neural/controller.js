@@ -1,0 +1,6 @@
+export const INPUTS=4,OUTPUTS=2,WEIGHTS=INPUTS*OUTPUTS+OUTPUTS;
+export function createController(rng){const weights=new Float32Array(WEIGHTS);for(let i=0;i<WEIGHTS;i++)weights[i]=rng.range(-.8,.8);return weights;}
+export function validateController(weights){if(!weights||weights.length!==WEIGHTS)return false;for(let i=0;i<weights.length;i++)if(!Number.isFinite(weights[i])||Math.abs(weights[i])>4)return false;return true;}
+export function mutateController(parent,rng,rate=.035){if(!validateController(parent))throw new TypeError("Invalid neural controller");const child=parent.slice();for(let i=0;i<child.length;i++)if(rng.next()<rate)child[i]=Math.max(-4,Math.min(4,child[i]+rng.range(-.35,.35)));return child;}
+export function inheritController(a,b,rng){if(!validateController(a)||!validateController(b))throw new TypeError("Invalid parental controller");const child=new Float32Array(WEIGHTS);for(let i=0;i<WEIGHTS;i++)child[i]=rng.next()<.5?a[i]:b[i];return child;}
+export function evaluateController(weights,inputs,out=new Float32Array(OUTPUTS)){for(let o=0;o<OUTPUTS;o++){let sum=weights[INPUTS*OUTPUTS+o];for(let i=0;i<INPUTS;i++)sum+=weights[o*INPUTS+i]*inputs[i];out[o]=Math.tanh(sum);}return out;}
