@@ -5,7 +5,7 @@ export const SCENARIO_PRESETS = Object.freeze([
   {id:"hierarchical",name:"Hierarchical fusion",fusionType:"hierarchical"},
   {id:"serial",name:"Serial fusion",fusionType:"serial"},
   {id:"modular",name:"Modular fusion",fusionType:"modular"},
-  {id:"all",name:"Fusion topology gauntlet",fusionType:"random"}
+  {id:"all",name:"Fusion topology gauntlet",fusionType:"all"}
 ]);
 export const DEFAULT_SCENARIO = Object.freeze({name:"Island nursery",seed:20261211,width:72,height:44,organisms:12,plants:90,landmass:"islands",islands:4,tide:0,age:52,size:1,energy:110,perception:7,speed:1,social:.35,aggression:.18,metabolism:1,mutation:.035,neuralBias:0,fusionType:"parallel",primePair:true});
 export function normalizeScenario(input={}) {
