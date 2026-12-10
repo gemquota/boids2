@@ -35,7 +35,7 @@ export function createSystems(state){
   state.ecology.detritus=Math.max(0,state.ecology.detritus-.0007*seconds*30);
   state.ecology.plantBiomass=0;for(let i=0;i<veg.count;i++)if(veg.active[i])state.ecology.plantBiomass+=veg.biomass[i];
   state.ecology.livingBiomass=0;for(let i=0;i<org.count;i++)if(org.active[i])state.ecology.livingBiomass+=org.mass[i];
-  state.metrics.spatialQueries+=org.count;
+  state.metrics.spatialQueries+=org.count*2;
   state.tick++;state.metrics.steps++;state.simulatedSeconds=(state.simulatedSeconds||0)+seconds;
  }};
 }
