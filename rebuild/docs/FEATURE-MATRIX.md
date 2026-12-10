@@ -17,8 +17,12 @@ Status: Implemented, Limited, Experimental, Not implemented.
 | Plant growth and finite local nutrients | Limited | cell nutrient reserve and biomass caps |
 | Grazing and energy transfer | Implemented | simulation/systems.js |
 | Death and detritus accounting | Limited | mass to decaying detritus pool |
+| Heritable bounded genomes and mutation | Implemented | genetics/genome.js, tests/evolution.test.js |
+| Packed heritable neural controllers | Limited | fixed 4-input / 2-output linear controller; neural outputs affect steering |
+| Species assignment and population counts | Limited | genome-distance clustering; no reproductive speciation yet |
+| Pedigree and immutable founder snapshots | Limited | founder records; offspring API tested, no active reproduction |
+| Fitness scoring and selection | Not implemented | Phase 4+ |
 | Plant genomes, branching, lifecycle, spores | Not implemented | later phase |
-| Genetics, neural controllers, species, lineage | Not implemented | Phase 3 |
 | Reproduction and gestation | Not implemented | Phase 4 |
 | Combat, predation, injury, contests | Not implemented | Phase 4 |
 | Five fusion topologies | Not implemented | Phase 5 |
