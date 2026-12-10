@@ -19,7 +19,7 @@ export function normalizeScenario(input={}) {
  s.speed=num(s.speed,1,.25,3);s.social=num(s.social,.35,0,1);s.aggression=num(s.aggression,.18,0,1);
  s.metabolism=num(s.metabolism,1,.4,2);s.mutation=num(s.mutation,.035,0,.25);s.neuralBias=num(s.neuralBias,0,-1,1);
  s.landmass=["continents","islands","atolls","archipelago"].includes(s.landmass)?s.landmass:"islands";
- s.fusionType=FUSION_TYPES.includes(s.fusionType)?s.fusionType:"random";s.primePair=!!s.primePair;
+ s.fusionType=s.fusionType==="all"?"all":(FUSION_TYPES.includes(s.fusionType)?s.fusionType:"random");s.primePair=!!s.primePair;
  return s;
 }
 export function createPreset(id,seed=DEFAULT_SCENARIO.seed){const preset=SCENARIO_PRESETS.find(p=>p.id===id)||SCENARIO_PRESETS[0];return normalizeScenario({...DEFAULT_SCENARIO,...preset,seed});}
