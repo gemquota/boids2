@@ -1,9 +1,3 @@
-import { generateWorld } from "../world/generate.js";
-export function createSimulation({ seed = 20261211, resolution = 100 } = {}) {
-  const world = generateWorld({ seed, width: resolution, height: Math.round(resolution * .62) });
-  return { seed: seed >>> 0, tick: 0, world, settings: { systems: {} }, metrics: { steps: 0 } };
-}
-export function stepSimulation(state, dt) {
-  // Phase 1 deliberately has no life systems yet. Time progression is authoritative and deterministic.
-  state.tick++; state.metrics.steps++; state.simulatedSeconds = (state.simulatedSeconds || 0) + dt;
-}
+import{generateWorld}from"../world/generate.js";import{createRng}from"../core/rng.js";import{createOrganisms,addOrganism}from"../organisms/model.js";import{createPlants,addPlant}from"../plants/model.js";import{createSystems}from"./systems.js";
+export function createSimulation({seed=20261211,resolution=100,organismCount=18,plantCount=180}={}){const world=generateWorld({seed,width:resolution,height:Math.round(resolution*.62)});world.nutrients=new Float32Array(world.width*world.height);for(let i=0;i<world.nutrients.length;i++)world.nutrients[i]=.35+world.moisture[i]*.65;const rng=createRng(seed),organisms=createOrganisms(),plants=createPlants(),land=[];for(let i=0;i<world.biome.length;i++)if(world.biome[i]!==0&&world.biome[i]!==1)land.push(i);for(let n=0;n<plantCount&&n<plants.capacity;n++){const cell=land[rng.int(0,Math.max(1,land.length))]??Math.floor(world.width*world.height/2);addPlant(plants,cell%world.width+.5,Math.floor(cell/world.width)+.5,rng.range(2.2,5.5),rng.range(.018,.045));}for(let n=0;n<organismCount;n++){const cell=land[rng.int(0,Math.max(1,land.length))]??Math.floor(world.width*world.height/2);addOrganism(organisms,cell%world.width+.5,Math.floor(cell/world.width)+.5);}const state={seed:seed>>>0,tick:0,world,organisms,plants,settings:{systems:{movement:true,perception:true,metabolism:true,vegetation:true}},metrics:{steps:0,spatialQueries:0},ecology:{detritus:0,plantBiomass:0,livingBiomass:0}};state.systems=createSystems(state);return state;}
+export function stepSimulation(state,dt){state.systems.step(dt,state.tick);}
