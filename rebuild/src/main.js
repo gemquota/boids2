@@ -1,0 +1,20 @@
+import { createSimulation, stepSimulation } from "./simulation/state.js";
+import { FixedClock } from "./core/clock.js";
+import { createCamera } from "./render/camera.js";
+import { createRenderer } from "./render/renderer.js";
+import { bindCameraInput } from "./input/pointer.js";
+const $ = id => document.getElementById(id), canvas=$("world"), renderer=createRenderer(canvas), camera=createCamera();
+let state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)}), grid=false, frames=0, fpsAt=performance.now();
+const clock=new FixedClock({onStep:dt=>stepSimulation(state,dt)});
+const resetWorld=()=>{state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)});clock.reset();camera.x=0;camera.y=0;camera.zoom=1;$("status").textContent="WORLD REGENERATED";};
+bindCameraInput(canvas,camera,()=>{camera.x=0;camera.y=0;camera.zoom=1;});
+$("pause").onclick=()=>{clock.paused=!clock.paused;$("pause").textContent=clock.paused?"Resume":"Pause";};
+$("step").onclick=()=>{clock.singleStep();};
+$("reset").onclick=()=>{const seed=(Number($("seed").value)+1)>>>0;$("seed").value=seed;resetWorld();};
+$("seed").onchange=resetWorld;
+$("resolution").oninput=e=>$("resolution-value").value=e.target.value;
+$("resolution").onchange=resetWorld;
+$("speed").oninput=e=>{clock.speed=Number(e.target.value);$("speed-value").value=clock.speed+"×";};
+$("grid").onchange=e=>grid=e.target.checked;
+function frame(now){clock.advance(now);renderer.draw(state,camera,grid);$("tick").textContent="TICK "+String(clock.tick).padStart(6,"0");frames++;if(now-fpsAt>=1000){$("fps").textContent=Math.round(frames*1000/(now-fpsAt))+" FPS";frames=0;fpsAt=now;}requestAnimationFrame(frame);}
+$("status").textContent="CPU REFERENCE · DETERMINISTIC TERRAIN · READY";requestAnimationFrame(frame);
