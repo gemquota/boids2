@@ -1,0 +1,3 @@
+export function createLineage(){return{nextId:1,records:[]};}
+export function recordFounder(lineage,organismId,speciesId,genome){const id=lineage.nextId++;lineage.records.push({id,organismId,parentA:null,parentB:null,speciesId,generation:0,genome:genome.slice()});return id;}
+export function recordOffspring(lineage,organismId,speciesId,parentA,parentB,genome){const a=lineage.records.find(r=>r.id===parentA),b=lineage.records.find(r=>r.id===parentB);if(!a||!b)throw new Error("Unknown parent lineage");const id=lineage.nextId++;lineage.records.push({id,organismId,parentA,parentB,speciesId,generation:Math.max(a.generation,b.generation)+1,genome:genome.slice()});return id;}
