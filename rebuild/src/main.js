@@ -1,20 +1,6 @@
-import { createSimulation, stepSimulation } from "./simulation/state.js";
-import { FixedClock } from "./core/clock.js";
-import { createCamera } from "./render/camera.js";
-import { createRenderer } from "./render/renderer.js";
-import { bindCameraInput } from "./input/pointer.js";
-const $ = id => document.getElementById(id), canvas=$("world"), renderer=createRenderer(canvas), camera=createCamera();
-let state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)}), grid=false, frames=0, fpsAt=performance.now();
-const clock=new FixedClock({onStep:dt=>stepSimulation(state,dt)});
-const resetWorld=()=>{state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)});clock.reset();camera.x=0;camera.y=0;camera.zoom=1;$("status").textContent="WORLD REGENERATED";};
-bindCameraInput(canvas,camera,()=>{camera.x=0;camera.y=0;camera.zoom=1;});
-$("pause").onclick=()=>{clock.paused=!clock.paused;$("pause").textContent=clock.paused?"Resume":"Pause";};
-$("step").onclick=()=>{clock.singleStep();};
-$("reset").onclick=()=>{const seed=(Number($("seed").value)+1)>>>0;$("seed").value=seed;resetWorld();};
-$("seed").onchange=resetWorld;
-$("resolution").oninput=e=>$("resolution-value").value=e.target.value;
-$("resolution").onchange=resetWorld;
-$("speed").oninput=e=>{clock.speed=Number(e.target.value);$("speed-value").value=clock.speed+"×";};
-$("grid").onchange=e=>grid=e.target.checked;
-function frame(now){clock.advance(now);renderer.draw(state,camera,grid);$("tick").textContent="TICK "+String(clock.tick).padStart(6,"0");frames++;if(now-fpsAt>=1000){$("fps").textContent=Math.round(frames*1000/(now-fpsAt))+" FPS";frames=0;fpsAt=now;}requestAnimationFrame(frame);}
-$("status").textContent="CPU REFERENCE · DETERMINISTIC TERRAIN · READY";requestAnimationFrame(frame);
+import{createSimulation,stepSimulation}from"./simulation/state.js";import{FixedClock}from"./core/clock.js";import{createCamera}from"./render/camera.js";import{createRenderer}from"./render/renderer.js";import{bindCameraInput}from"./input/pointer.js";import{createProfiler}from"./telemetry/profiler.js";
+const $=id=>document.getElementById(id),canvas=$("world"),renderer=createRenderer(canvas),camera=createCamera(),profiler=createProfiler();let state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)}),grid=false,frames=0,fpsAt=performance.now();
+const clock=new FixedClock({onStep:dt=>{const start=profiler.begin();stepSimulation(state,dt);profiler.end(start);}});const resetWorld=()=>{state=createSimulation({seed:Number($("seed").value),resolution:Number($("resolution").value)});clock.reset();camera.x=0;camera.y=0;camera.zoom=1;$("status").textContent="ECOSYSTEM REGENERATED";};
+bindCameraInput(canvas,camera,()=>{camera.x=0;camera.y=0;camera.zoom=1;});$("pause").onclick=()=>{clock.paused=!clock.paused;$("pause").textContent=clock.paused?"Resume":"Pause";};$("step").onclick=()=>clock.singleStep();$("reset").onclick=()=>{$("seed").value=(Number($("seed").value)+1)>>>0;resetWorld();};$("seed").onchange=resetWorld;$("resolution").oninput=e=>$("resolution-value").value=e.target.value;$("resolution").onchange=resetWorld;$("speed").oninput=e=>{clock.speed=Number(e.target.value);$("speed-value").value=clock.speed+"×";};$("grid").onchange=e=>grid=e.target.checked;
+function frame(now){clock.advance(now);renderer.draw(state,camera,grid);$("tick").textContent="TICK "+String(clock.tick).padStart(6,"0");frames++;if(now-fpsAt>=1000){$("fps").textContent=Math.round(frames*1000/(now-fpsAt))+" FPS";frames=0;fpsAt=now;const p=profiler.snapshot(state);$("status").textContent=`LIVE · ${p.organisms} ORGANISMS · ${p.plants} PLANTS · ${p.tickMs.toFixed(2)} MS/TICK`;if($("ecology"))$("ecology").textContent=`BIOMASS ${p.plantBiomass.toFixed(1)} PLANT / ${p.livingBiomass.toFixed(1)} ANIMAL · DETRITUS ${p.detritus.toFixed(1)}`;}requestAnimationFrame(frame);}
+$("status").textContent="CPU REFERENCE · ORGANISMS + PLANTS ONLINE";requestAnimationFrame(frame);
