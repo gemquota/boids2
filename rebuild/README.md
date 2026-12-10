@@ -1,29 +1,19 @@
 # BOIDS // EVOLUTIONARY FIELD — clean rebuild
 
-Phase 1 is a runnable deterministic foundation, not a claim that the full ecosystem is implemented.
-
-## Run
-From this directory: `python3 -m http.server 8080`, then open `http://localhost:8080`. Run tests with `node --test`.
+Serve this directory with `python3 -m http.server 8080` and open `http://localhost:8080`. Run tests with `node --test`.
 
 ## Architecture
-- `src/core`: seeded random generator and fixed-step clock.
-- `src/world`: deterministic terrain, moisture, temperature and regional biome fields.
-- `src/simulation`: authoritative state and tick transition.
-- `src/render`: read-only Canvas2D reference renderer and camera transforms.
+- `src/core`: deterministic random generator and fixed-step clock.
+- `src/world`: procedural habitat fields and spatial grid.
+- `src/organisms`, `src/plants`: compact typed-array entity stores.
+- `src/simulation`: authoritative state and ordered ecology systems.
+- `src/render`: read-only Canvas2D visualization and camera.
 - `src/input`: pointer drag, pinch and wheel camera controls.
+- `src/telemetry`: tick timing and population/biomass counters.
 - `tests`: Node built-in deterministic regression tests.
 
-Data flow: configuration/seed → world generation → authoritative simulation state → fixed tick → read-only renderer. UI reads counters and changes explicit configuration only.
+## Phase 2 mechanics
+Organisms move with local food-seeking and crowd avoidance, maintain articulated segment trails, spend energy, hydrate/age, and die under starvation/dehydration or old age. Plants grow from finite cell-level nutrient reserves; grazing transfers plant biomass into organism energy. Dead organism mass enters a decaying detritus pool. Spatial grids bound local neighbour queries.
 
-## Phase 1 scope
-Implemented: seeded terrain fields, continuous pan/zoom camera, deterministic fixed-step clock, pause/resume, single-step, speed control, world resolution and seed controls, mobile pointer gestures, basic deterministic tests.
-
-Limited: terrain uses a compact multi-scale value-noise height field and regional classification. Hydrology, physical water budgets, weather, WebGL2 and GPU compute are not yet implemented. Rendering is Canvas2D intentionally, as the CPU reference.
-
-Not implemented: organisms, plants, ecology, genetics, neural controllers, reproduction, combat, fusion, scenario editor, persistence and observatory. These are subsequent phases, not hidden behind UI toggles.
-
-## Acceptance targets
-- Same seed/resolution produces byte-identical typed terrain fields.
-- Rendering does not mutate simulation state.
-- Clock advances only in fixed steps and supports pause and explicit single-step.
-- Browser runs without dependencies or build step.
+## Known limitations
+Perception currently uses nearest-food detection rather than ray-cast vision. Hydration declines but water-seeking/drinking is not implemented. Plant resources are cell-local nutrient budgets, not a complete soil/water cycle. Plant genetics, branching, reproduction, combat, neural controllers, climate cycles and GPU compute remain future work. Canvas2D is retained as the CPU reference renderer.
