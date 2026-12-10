@@ -1,26 +1,29 @@
 # Feature matrix — clean rebuild
+Status: Implemented, Limited, Experimental, Not implemented.
 
-Status: **Implemented**, **Limited**, **Experimental**, **Not implemented**.
-
-| Requirement group | Phase 1 status | Evidence / target |
+| Requirement group | Status | Evidence |
 |---|---|---|
-| Seeded deterministic world | Implemented | src/core/rng.js, src/world/generate.js, tests/core.test.js |
-| Continuous terrain and regional fields | Limited | multi-scale elevation, moisture, temperature, biome arrays |
-| Rivers, watersheds, lakes, water budget | Not implemented | planned world/hydrology.js |
-| Climate, seasons, rainfall | Not implemented | planned world/climate.js |
-| Fixed ticks, pause, step, speed | Implemented | src/core/clock.js |
-| Camera pan, pinch, wheel zoom | Implemented | src/input/pointer.js |
-| Organisms and articulated bodies | Not implemented | Phase 2 |
-| Perception and neural control | Not implemented | Phase 2–3 |
-| Energy, hydration, thermal survival | Not implemented | Phase 2 |
-| Plants and resource loop | Not implemented | Phase 2 |
-| Genetics, mutation, species, lineage | Not implemented | Phase 3 |
+| Seeded deterministic world fields | Implemented | core/rng.js, world/generate.js, tests/core.test.js |
+| Regional biome fields | Limited | multi-scale terrain and basic classification |
+| Rivers, watersheds, lakes, water budget | Not implemented | planned hydrology |
+| Climate, seasons, rainfall | Not implemented | planned climate |
+| Fixed ticks, pause, step, speed | Implemented | core/clock.js |
+| Camera pan, pinch, wheel | Implemented | input/pointer.js |
+| Organism identity and typed-array state | Implemented | organisms/model.js |
+| Articulated segment trail and segment age | Limited | fixed eight-segment trail; no variable growth |
+| Movement and local food seeking | Implemented | simulation/systems.js |
+| Spatially bounded perception | Limited | nearest plant within radius; no FOV/rays/noise/memory |
+| Energy, hydration and ageing | Limited | metabolic cost and dehydration; no water search/drinking |
+| Plant growth and finite local nutrients | Limited | cell nutrient reserve and biomass caps |
+| Grazing and energy transfer | Implemented | simulation/systems.js |
+| Death and detritus accounting | Limited | mass to decaying detritus pool |
+| Plant genomes, branching, lifecycle, spores | Not implemented | later phase |
+| Genetics, neural controllers, species, lineage | Not implemented | Phase 3 |
 | Reproduction and gestation | Not implemented | Phase 4 |
-| Combat, predation, biomass accounting | Not implemented | Phase 4 |
+| Combat, predation, injury, contests | Not implemented | Phase 4 |
 | Five fusion topologies | Not implemented | Phase 5 |
-| Scenario Lab and advanced editor | Not implemented | Phase 6 |
-| Save/load and migrations | Not implemented | Phase 6 |
-| Observatory and parameter encyclopedia | Not implemented | Phase 7 |
-| Profiler and repeatable benchmarks | Limited | FPS and fixed clock only; detailed timings/counts pending |
-| WebGL2 and GPU compute | Not implemented | CPU reference first; measured migration later |
-| Mobile-first touch input | Implemented | pointer drag, two-pointer pinch, wheel |
+| Scenario Lab and persistence | Not implemented | Phase 6 |
+| Observatory and parameter encyclopedia | Limited | live FPS, tick timing, populations and biomass |
+| CPU profiler | Limited | per-tick timing and spatial-query count |
+| WebGL2/GPU compute | Not implemented | CPU reference first |
+| Mobile touch camera | Implemented | pointer drag and pinch |
