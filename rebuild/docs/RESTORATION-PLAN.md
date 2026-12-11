@@ -31,9 +31,9 @@ A feature being present in a simplified form is not parity. The clean rebuild's 
 
 ### R1 — Recover visual identity
 
-- Port the established terrain and water rendering before adding new UI.
-- Restore the full centipede sprite/morphology pipeline and per-segment animation.
-- Restore plant structures and environmental overlays.
+- [In progress] Replace flat biome-cell fills with deterministic multi-scale terrain detail, height-gradient bump lighting, crisp shore edges and depth-shaded water. This is a first rendering pass, not a port of the legacy terrain engine.
+- [In progress] Replace plain polylines with individually shaded body plates, paired legs, head/eye/antenna detail and contact shadows. The rebuild still has a fixed eight-segment body and does not yet use the legacy sprite atlas or morphology system.
+- [In progress] Render plants as branching silhouettes rather than single dots. Plant genetics, developmental structures and environmental overlays are still outstanding.
 - Match camera scale, world density, lighting, water/shoreline treatment and selected-organism presentation.
 - Verify on mobile, including the Adreno 710 class of WebGL2-capable device.
 
@@ -79,4 +79,5 @@ Until those gates pass, the original experience remains the default.
 - Experimental rebuild: `/lab.html`
 - Default production route: original application, through the comparison launcher.
 - New rebuild: CPU reference simulation with Canvas2D; not GPU compute.
+- First visual restoration pass is committed in `src/render/renderer.js`; it is procedural and does not yet match the legacy sprite/terrain pipeline.
 - No claim of full feature parity or runtime equivalence is made.
